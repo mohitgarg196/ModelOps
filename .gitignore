@@ -1,0 +1,9 @@
+.venv/
+__pycache__/
+*.pyc
+.env
+backend/storage/
+backend/mlruns/
+frontend/node_modules/
+frontend/dist/
+.DS_Store

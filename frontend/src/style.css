@@ -1,0 +1,32 @@
+:root { font-family: Inter, ui-sans-serif, system-ui, sans-serif; color: #172033; background: #f4f6fa; }
+* { box-sizing: border-box; }
+body { margin: 0; }
+.shell { max-width: 1120px; margin: 0 auto; padding: 42px 24px 60px; }
+header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 28px; }
+h1 { margin: 2px 0; font-size: 38px; letter-spacing: -1.5px; }
+h2 { margin: 0 0 8px; font-size: 19px; }
+p { color: #68738a; line-height: 1.5; }
+.eyebrow { color: #5668d8; font-size: 11px; font-weight: 800; letter-spacing: 1.7px; margin: 0; }
+.sub { margin: 4px 0; }
+button, .upload { border: 0; border-radius: 9px; padding: 11px 15px; background: #4659cf; color: white; font-weight: 650; cursor: pointer; }
+button:hover, .upload:hover { background: #3546b2; }
+.stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin-bottom: 16px; }
+.stats article, .panel { background: white; border: 1px solid #e8ebf2; border-radius: 14px; padding: 20px; box-shadow: 0 5px 18px #1c2a4410; }
+.stats span { display: block; color: #778197; font-size: 13px; }
+.stats strong { display: block; font-size: 30px; margin-top: 6px; }
+.panel { margin: 14px 0; }
+.panel p { margin: 0 0 17px; font-size: 14px; }
+.upload { display: inline-block; margin-bottom: 18px; }
+.upload input { display: none; }
+.controls { display: flex; flex-wrap: wrap; gap: 10px; }
+input, select { border: 1px solid #dce1ec; border-radius: 8px; padding: 10px 12px; min-width: 210px; color: #172033; background: white; }
+.table-wrap { overflow-x: auto; }
+table { border-collapse: collapse; width: 100%; font-size: 13px; text-align: left; }
+th, td { padding: 12px 10px; border-bottom: 1px solid #edf0f5; white-space: nowrap; }
+th { color: #7a8498; font-weight: 650; }
+.small { padding: 7px 10px; font-size: 12px; }
+.active { color: #16875b; font-size: 10px; font-weight: 800; }
+.notice { background: #eef2ff; color: #3445a8; padding: 12px 15px; border-radius: 9px; margin-bottom: 14px; }
+pre { background: #111827; color: #d8e3ff; padding: 15px; border-radius: 9px; overflow: auto; }
+footer { color: #8b94a6; font-size: 12px; text-align: center; padding: 24px; }
+@media (max-width: 650px) { .shell { padding: 24px 14px; } header { align-items: flex-start; gap: 12px; } .stats { grid-template-columns: 1fr; } }
