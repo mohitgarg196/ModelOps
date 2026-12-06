@@ -1,3 +1,4 @@
+
 services:
   postgres:
     image: postgres:16
@@ -18,13 +19,28 @@ services:
       retries: 10
 
   mlflow:
-    image: ghcr.io/mlflow/mlflow:v2.17.2
+    build:
+      context: .
+      dockerfile: Dockerfile.mlflow
     container_name: modelops-mlflow
-    command: mlflow server --host 0.0.0.0 --port 5000 --backend-store-uri sqlite:///mlflow.db --default-artifact-root /mlartifacts
+    restart: unless-stopped
+    command:
+      - server
+      - --host
+      - 0.0.0.0
+      - --port
+      - "5000"
+      - --backend-store-uri
+      - postgresql+psycopg://modelops_user:modelops_password@postgres:5432/modelops
+      - --default-artifact-root
+      - /mlartifacts
     ports:
       - "5000:5000"
     volumes:
       - modelops_mlflow_data:/mlartifacts
+    depends_on:
+      postgres:
+        condition: service_healthy
 
 volumes:
   modelops_postgres_data:
